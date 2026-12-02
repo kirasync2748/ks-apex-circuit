@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050811"/>
+      <stop offset="55%" stop-color="#0b1426"/>
+      <stop offset="100%" stop-color="#13223b"/>
+    </linearGradient>
+    <radialGradient id="haloGrad" cx="50%" cy="48%" r="46%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#050811" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="carBody" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#ff3b3b"/>
+      <stop offset="45%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </linearGradient>
+    <linearGradient id="canopyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="headlightBeam" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="nitroFlame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="curbRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Full-bleed midnight motorsport background -->
+  <rect width="512" height="512" fill="url(#bgGrad)"/>
+  <circle cx="256" cy="250" r="236" fill="url(#haloGrad)"/>
+
+  <!-- Dynamic racing apex track curve + red/white FIA curb -->
+  <path d="M -40 410 Q 190 250 552 300 L 552 540 L -40 540 Z" fill="#0f172a" opacity="0.92"/>
+  <path d="M -30 416 Q 192 256 544 306" fill="none" stroke="#f8fafc" stroke-width="18" stroke-linecap="round" opacity="0.9"/>
+  <path d="M -30 416 Q 192 256 544 306" fill="none" stroke="url(#curbRed)" stroke-width="18" stroke-dasharray="36 36" stroke-linecap="butt"/>
+  <path d="M -30 442 Q 198 286 544 334" fill="none" stroke="#f59e0b" stroke-width="4" opacity="0.55"/>
+
+  <!-- Subtle diagonal speed lines -->
+  <g stroke="#94a3b8" stroke-linecap="round" opacity="0.22">
+    <line x1="56" y1="128" x2="148" y2="82" stroke-width="4"/>
+    <line x1="364" y1="112" x2="462" y2="62" stroke-width="5"/>
+    <line x1="398" y1="168" x2="478" y2="128" stroke-width="3"/>
+    <line x1="42" y1="312" x2="124" y2="270" stroke-width="3"/>
+  </g>
+
+  <!-- Centerpiece GT Race Car angled dynamically upward-right (+28 deg) -->
+  <g transform="translate(258, 250) rotate(28)">
+    <!-- Ground contact shadow -->
+    <ellipse cx="0" cy="14" rx="82" ry="154" fill="#020617" opacity="0.62"/>
+
+    <!-- Twin nitro / exhaust glow trails -->
+    <path d="M -26 138 L -34 218 L -14 146 Z" fill="url(#nitroFlame)"/>
+    <path d="M 26 138 L 34 218 L 14 146 Z" fill="url(#nitroFlame)"/>
+
+    <!-- Headlight beams -->
+    <path d="M -52 -128 L -84 -248 L -24 -248 L -34 -128 Z" fill="url(#headlightBeam)"/>
+    <path d="M 52 -128 L 84 -248 L 24 -248 L 34 -128 Z" fill="url(#headlightBeam)"/>
+
+    <!-- Racing slick tires (4 corners) -->
+    <rect x="-78" y="-102" width="22" height="52" rx="7" fill="#090d16" stroke="#334155" stroke-width="2"/>
+    <rect x="56" y="-102" width="22" height="52" rx="7" fill="#090d16" stroke="#334155" stroke-width="2"/>
+    <rect x="-82" y="54" width="24" height="58" rx="7" fill="#090d16" stroke="#334155" stroke-width="2"/>
+    <rect x="58" y="54" width="24" height="58" rx="7" fill="#090d16" stroke="#334155" stroke-width="2"/>
+
+    <!-- Carbon front splitter & aero canards -->
+    <path d="M -68 -116 Q 0 -164 68 -116 L 62 -92 Q 0 -128 -62 -92 Z" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
+
+    <!-- Sculpted GT body shell -->
+    <path d="M -58 -114
+             C -68 -86, -70 -36, -64 18
+             L -70 72
+             C -70 112, -56 136, -34 142
+             L 34 142
+             C 56 136, 70 112, 70 72
+             L 64 18
+             C 70 -36, 68 -86, 58 -114
+             Q 0 -150 -58 -114 Z"
+          fill="url(#carBody)" stroke="#fca5a5" stroke-width="2"/>
+
+    <!-- Side air intakes / aero sculpting -->
+    <path d="M -58 -24 L -44 -6 L -46 56 L -60 44 Z" fill="#1e293b" opacity="0.85"/>
+    <path d="M 58 -24 L 44 -6 L 46 56 L 60 44 Z" fill="#1e293b" opacity="0.85"/>
+
+    <!-- Twin white + gold racing stripes -->
+    <rect x="-15" y="-134" width="11" height="270" rx="2" fill="#f8fafc" opacity="0.94"/>
+    <rect x="4" y="-134" width="11" height="270" rx="2" fill="#f8fafc" opacity="0.94"/>
+    <rect x="-2" y="-132" width="4" height="266" fill="#f59e0b"/>
+
+    <!-- Front hood aero vent -->
+    <path d="M -24 -94 L 24 -94 L 18 -66 L -18 -66 Z" fill="#090d16" stroke="#334155" stroke-width="1.5"/>
+
+    <!-- Cockpit wrap-around glass canopy -->
+    <path d="M -42 -42
+             C -40 -74, 40 -74, 42 -42
+             L 38 42
+             C 30 68, -30 68, -38 42 Z"
+          fill="url(#canopyGrad)" stroke="#94a3b8" stroke-width="2"/>
+    <!-- Canopy specular reflection -->
+    <path d="M -26 -44 C -10 -58, 12 -58, 24 -44 L 14 -16 C 2 -22, -10 -22, -20 -16 Z" fill="#e0f2fe" opacity="0.34"/>
+
+    <!-- Rear engine louvers -->
+    <g stroke="#0f172a" stroke-width="3" stroke-linecap="round">
+      <line x1="-24" y1="74" x2="24" y2="74"/>
+      <line x1="-26" y1="86" x2="26" y2="86"/>
+      <line x1="-24" y1="98" x2="24" y2="98"/>
+    </g>
+
+    <!-- LED Headlight clusters -->
+    <path d="M -52 -118 L -34 -126 L -38 -106 Z" fill="#fef08a"/>
+    <path d="M 52 -118 L 34 -126 L 38 -106 Z" fill="#fef08a"/>
+
+    <!-- Rear carbon GT Wing -->
+    <path d="M -78 122 L 78 122 L 72 146 L -72 146 Z" fill="#090d16" stroke="#f8fafc" stroke-width="2"/>
+    <rect x="-79" y="116" width="8" height="36" rx="2" fill="#dc2626"/>
+    <rect x="71" y="116" width="8" height="36" rx="2" fill="#dc2626"/>
+
+    <!-- Glowing tail light bar -->
+    <rect x="-48" y="136" width="32" height="5" rx="2.5" fill="#ff6b6b"/>
+    <rect x="16" y="136" width="32" height="5" rx="2.5" fill="#ff6b6b"/>
+  </g>
+</svg>

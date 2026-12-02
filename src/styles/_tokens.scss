@@ -1,0 +1,43 @@
+$font-sans: 'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+$font-display: 'Chakra Petch', 'Plus Jakarta Sans', sans-serif;
+$font-mono: 'JetBrains Mono', monospace;
+
+$color-bg: #070b14;
+$color-text: #f8fafc;
+$color-muted: #94a3b8;
+$color-red: #dc2626;
+$color-red-bright: #ef4444;
+$color-amber: #f59e0b;
+$color-gold: #fbbf24;
+$color-sky: #38bdf8;
+$color-green: #22c55e;
+
+$surface-glass: rgba(11, 17, 28, 0.72);
+$surface-glass-strong: rgba(11, 17, 28, 0.88);
+$surface-pad: rgba(15, 23, 42, 0.16);
+$border-subtle: rgba(255, 255, 255, 0.16);
+$border-pad: rgba(255, 255, 255, 0.42);
+
+@mixin font-display {
+  font-family: $font-display;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@mixin font-mono-num {
+  font-family: $font-mono;
+  font-variant-numeric: tabular-nums;
+}
+
+@mixin glass-panel($radius: 8px, $bg: $surface-glass) {
+  background: $bg;
+  border: 1px solid $border-subtle;
+  border-radius: $radius;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34);
+}
+
+@mixin compact-landscape {
+  @media (max-height: 500px) {
+    @content;
+  }
+}

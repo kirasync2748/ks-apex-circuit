@@ -1,0 +1,288 @@
+@use 'tokens' as *;
+
+.gamepad-overlay {
+  position: fixed;
+  inset: auto 0 14px 0;
+  padding: 0 18px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  pointer-events: none;
+
+  body.virtual-pad-hidden & {
+    display: none;
+  }
+
+  @include compact-landscape {
+    bottom: 10px;
+    padding: 0 12px;
+  }
+}
+
+/* Bottom-Left Translucent Hexagon Analog Steering Pad */
+.pad-steer-hex-wrap {
+  position: relative;
+  width: 214px;
+  height: 98px;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+
+  @include compact-landscape {
+    width: 176px;
+    height: 80px;
+  }
+
+  &.is-active {
+    cursor: grabbing;
+  }
+}
+
+.pad-steer-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.pad-hex-polygon {
+  fill: $surface-pad;
+  stroke: $border-pad;
+  stroke-width: 1.8;
+  transition:
+    fill 100ms ease,
+    stroke 100ms ease;
+
+  .pad-steer-hex-wrap.is-active & {
+    fill: rgba(248, 250, 252, 0.1);
+    stroke: rgba(255, 255, 255, 0.8);
+  }
+}
+
+.pad-steer-arrows {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  pointer-events: none;
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pad-steer-arrow {
+  transition:
+    color 90ms ease,
+    transform 90ms ease;
+
+  &.lit {
+    color: $color-amber;
+    transform: scale(1.22);
+  }
+}
+
+.pad-steer-thumb {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.14);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition:
+    left 45ms linear,
+    border-color 90ms ease,
+    background-color 90ms ease;
+
+  .pad-steer-hex-wrap.is-active & {
+    border-color: $color-amber;
+    background: rgba($color-amber, 0.35);
+  }
+}
+
+/* Bottom-Right Sculpted Pedals + Handbrake/Drift + Nitro Cluster */
+.pad-right-cluster {
+  display: grid;
+  grid-template-columns: 78px 82px;
+  grid-template-rows: 58px 88px;
+  gap: 10px;
+  align-items: end;
+  pointer-events: none;
+
+  @include compact-landscape {
+    grid-template-columns: 64px 68px;
+    grid-template-rows: 48px 72px;
+    gap: 8px;
+  }
+}
+
+.pad-action-top-row {
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: -48px;
+  pointer-events: none;
+}
+
+.pad-hex-btn {
+  position: relative;
+  width: 56px;
+  height: 54px;
+  padding: 0;
+  border: 1.5px solid $border-pad;
+  border-radius: 14px;
+  background: $surface-pad;
+  color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-family: $font-display;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  transition:
+    background-color 90ms ease,
+    border-color 90ms ease,
+    transform 80ms ease;
+
+  &:active,
+  &.active {
+    transform: scale(0.95);
+    background: rgba(255, 255, 255, 0.24);
+    border-color: #ffffff;
+  }
+
+  &.is-nitro:active,
+  &.is-nitro.active {
+    background: rgba(14, 165, 233, 0.42);
+    border-color: $color-sky;
+  }
+
+  &.is-drift:active,
+  &.is-drift.active {
+    background: rgba($color-amber, 0.38);
+    border-color: $color-amber;
+  }
+
+  @include compact-landscape {
+    width: 48px;
+    height: 46px;
+    border-radius: 11px;
+  }
+}
+
+.pad-pedal-brake {
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+  width: 100%;
+  height: 76px;
+  padding: 0;
+  border: 1.6px solid $border-pad;
+  border-radius: 16px;
+  background: $surface-pad;
+  color: rgba(255, 255, 255, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-family: $font-display;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  transition:
+    background-color 90ms ease,
+    border-color 90ms ease,
+    transform 80ms ease;
+
+  &:active,
+  &.active {
+    transform: scale(0.96);
+    background: rgba($color-red, 0.44);
+    border-color: #fca5a5;
+  }
+
+  @include compact-landscape {
+    height: 62px;
+    border-radius: 13px;
+  }
+}
+
+.pad-pedal-gas {
+  grid-column: 2 / 3;
+  grid-row: 1 / 3;
+  position: relative;
+  width: 100%;
+  height: 152px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 14px;
+  font-family: $font-display;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  transition: transform 80ms ease;
+
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .gas-pedal-shape {
+    fill: rgba(16, 185, 129, 0.16);
+    stroke: rgba(74, 222, 128, 0.65);
+    stroke-width: 1.8;
+    transition:
+      fill 90ms ease,
+      stroke 90ms ease;
+  }
+
+  &:active,
+  &.active {
+    transform: scale(0.97);
+
+    .gas-pedal-shape {
+      fill: rgba(22, 163, 74, 0.45);
+      stroke: #86efac;
+    }
+  }
+
+  @include compact-landscape {
+    height: 124px;
+    padding-bottom: 10px;
+  }
+}
+
+.pad-label-z {
+  position: relative;
+  z-index: 1;
+}

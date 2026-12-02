@@ -1,0 +1,39 @@
+{
+  "name": "ks-apex-circuit",
+  "private": true,
+  "version": "1.0.0",
+  "description": "KS Apex Circuit GP — a 3D Grand Prix racing game built with XR Blocks and Three.js.",
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "engines": {
+    "node": ">=26",
+    "bun": ">=1.4"
+  },
+  "scripts": {
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --port=3000 --host=0.0.0.0",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "clean": "rm -rf dist dev-dist"
+  },
+  "dependencies": {
+    "@pmndrs/uikit": "1.0.77",
+    "@preact/signals-core": "^1.14.5",
+    "lit": "^3.3.3",
+    "three": "~0.186.1",
+    "xrblocks": "~0.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/three": "^0.186.0",
+    "@types/webxr": "^0.5.24",
+    "prettier": "^3.10.1",
+    "sass": "^1.108.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}

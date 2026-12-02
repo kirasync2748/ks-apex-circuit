@@ -1,0 +1,49 @@
+@use 'styles/tokens' as *;
+@use 'styles/title';
+@use 'styles/hud';
+@use 'styles/gamepad';
+@use 'styles/modals';
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: $font-sans;
+  background-color: $color-bg;
+  color: $color-text;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+canvas {
+  display: block;
+}
+
+.font-display {
+  @include font-display;
+}
+
+.font-mono-num {
+  @include font-mono-num;
+}
+
+.game-shell {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Hide default XRBlocks landing wrapper */
+#XRButtonWrapper {
+  display: none !important;
+}

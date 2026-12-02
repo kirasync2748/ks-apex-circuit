@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "es2024",
+    "module": "es2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable", "ESNext.Temporal"],
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "rootDir": "src",
+    "types": ["node", "vite/client", "vite-plugin-pwa/client"]
+  },
+  "include": ["src/**/*.ts", "types.d.ts"]
+}
